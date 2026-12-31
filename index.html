@@ -35,7 +35,7 @@
       z-index: 2;
       max-width: 480px;
       margin: 0 auto;
-      padding: 28px 18px 60px;
+      padding: 30px 18px 60px;
     }
 
     .badge {
@@ -71,12 +71,12 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 14px;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .flip-card {
       background: transparent;
-      height: 170px;
+      height: 175px;
       perspective: 1000px;
       cursor: pointer;
     }
@@ -133,48 +133,35 @@
       color: #fff6fa;
     }
 
-    /* Video Section */
-    .video-box {
+    /* Special Note Box */
+    .note-box {
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 209, 102, 0.28);
       border-radius: 20px;
-      padding: 16px;
+      padding: 20px 18px;
       margin-bottom: 24px;
       backdrop-filter: blur(8px);
     }
 
-    .video-box h2 {
+    .note-box h2 {
       font-size: 1.15rem;
       color: #ffd166;
-      margin-bottom: 6px;
+      margin-bottom: 10px;
     }
 
-    .video-box p {
-      font-size: 0.82rem;
-      color: #d6c8eb;
-      margin-bottom: 12px;
+    .note-box p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #f5ecff;
     }
 
-    video {
-      width: 100%;
-      border-radius: 14px;
-      background: #000;
-      display: block;
-      max-height: 360px;
-    }
-
-    /* Action Buttons */
-    .actions {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
+    /* Action Button */
     .btn {
+      width: 100%;
       border: none;
       border-radius: 999px;
-      padding: 14px 22px;
-      font-size: 1rem;
+      padding: 15px 22px;
+      font-size: 1.05rem;
       font-weight: 700;
       cursor: pointer;
       color: #fff;
@@ -275,21 +262,17 @@
       </div>
     </div>
 
-    <!-- Video Section -->
-    <div class="video-box">
-      <h2>🎬 A Little Video for You</h2>
-      <p>Press play whenever you're ready ✨</p>
-      <video id="surpriseVideo" controls playsinline preload="metadata">
-        <!-- Upload your video to GitHub as video.mp4 in the same folder -->
-        <source src="video.mp4" type="video/mp4" />
-        Your browser does not support video playback.
-      </video>
+    <!-- Special Note Section -->
+    <div class="note-box">
+      <h2>📝 A Little Note for You</h2>
+      <p>
+        Naya saal aa raha hai, par meri favourite cheez wahi purani hai — <strong>aapki smile</strong>.<br><br>
+        Thank you meri life ko itna khoobsurat banane ke liye. 2027 mein bhi hamesha aise hi khush rehna aur muskurate rehna. Happy New Year! ❤️✨
+      </p>
     </div>
 
-    <!-- Buttons -->
-    <div class="actions">
-      <button class="btn" onclick="startEndlessFireworks()">Awwwww 💖 (Start Fireworks)</button>
-    </div>
+    <!-- Fireworks Button -->
+    <button class="btn" onclick="startEndlessFireworks()">Awwwww 💖 (Start Fireworks)</button>
 
     <p class="footer-note">Tap anywhere on the screen for extra fireworks 🎇</p>
   </div>
