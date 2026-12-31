@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027, Mam Jii! 💖</title>
+  <style>
+    :root {
+      --bg1: #160926;
+      --bg2: #2d0b3a;
+      --bg3: #0f172a;
+      --pink: #ff4d8d;
+      --gold: #ffd166;
+      --glass: rgba(255, 255, 255, 0.1);
+      --border: rgba(255, 255, 255, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #fff;
+      background: linear-gradient(145deg, var(--bg1) 0%, var(--bg2) 50%, var(--bg3) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    #fwCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 80px;
+    }
+
+    .gear-btn {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 50;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(22, 9, 38, 0.78);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    header {
+      text-align: center;
+      padding: 36px 10px 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 77, 141, 0.22);
+      border: 1px solid rgba(255, 77, 141, 0.55);
+      color: #ffd6e5;
+      font-size: 13px;
+      letter-spacing: 0.6px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 6vw, 44px);
+      line-height: 1.15;
+      background: linear-gradient(90deg, #fff, #ffd166, #ff85b3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: #e9d5ff;
+      opacity: 0.92;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 20px;
+      margin: 28px 0 14px;
+      color: #ffe3f0;
+      text-shadow: 0 2px 12px rgba(255, 77, 141, 0.45);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .flip-card {
+      perspective: 1000px;
+      height: 195px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .flip-front {
+      background: linear-gradient(135deg, rgba(255, 77, 141, 0.28), rgba(108, 43, 217, 0.38));
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .flip-front .emoji {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .flip-front p {
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .flip-front small {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #ffd166;
+      opacity: 0.9;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, #ff4d8d, #7b2cbf);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flip-back img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-placeholder {
+      text-align: center;
+      padding: 14px;
+      color: #fff;
+    }
+
+    .photo-placeholder span {
+      display: block;
+      font-size: 38px;
+      margin-bottom: 6px;
+    }
+
+    .glass-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 18px;
+      margin-top: 16px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .glass-card h3 {
+      font-size: 18px;
+      color: var(--gold);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .glass-card p {
+      font-size: 15px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      color: #f8fafc;
+    }
+
+    .shayari-text {
+      text-align: center;
+      font-style: italic;
+      font-size: 16px !important;
+      color: #ffe4f0 !important;
+    }
+
+    .video-box {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px dashed rgba(255, 255, 255, 0.35);
+      min-height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .video-box video, .video-box iframe {
+      width: 100%;
+      max-height: 360px;
+      border: none;
+      display: block;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 999px;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(90deg, #ff4d8d, #ff85a2, #f59e0b);
+      box-shadow: 0 8px 24px rgba(255, 77, 141, 0.4);
+      transition: transform 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    .btn-aww {
+      background: linear-gradient(90deg, #ec4899, #8b5cf6);
+      margin-top: 8px;
+    }
+
+    .hug-wrap {
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .signoff {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 14px;
+      color: #f9a8d4;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 3, 18, 0.82);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, #240b36, #141e30);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      color: #fff;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal h2 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: var(--gold);
+      text-align: center;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      color: #e9d5ff;
+      margin-bottom: 5px;
+    }
+
+    .field input[type="text"],
+    .field input[type="password"],
+    .field input[type="url"],
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .field textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-row .btn {
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .hug-emoji {
+      font-size: 64px;
+      text-align: center;
+      margin: 8px 0;
+      animation: pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.16); }
+    }
+
+    .rec-status {
+      font-size: 13px;
+      color: #ffd166;
+      text-align: center;
+      margin: 8px 0;
+    }
+
+    .preview-media {
+      width: 100%;
+      border-radius: 12px;
+      margin-top: 8px;
+      max-height: 220px;
+      background: #000;
+    }
+
+    .fw-loop-badge {
+      display: none;
+      text-align: center;
+      margin-top: 10px;
+      font-size: 13px;
+      color: #ffd166;
+      font-weight: 600;
+    }
+
+    @media (max-width: 480px) {
+      .cards-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .flip-card {
+        height: 175px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fwCanvas"></canvas>
+  <button class="gear-btn" id="openGear" title="Customize">⚙️</button>
+
+  <main class="app">
+    <header>
+      <div class="badge">✨ New Year 2027 Surprise ✨</div>
+      <h1>Happy New Year, <span id="gfNameDisp">Mam Jii</span>! 💖</h1>
+      <p class="subtitle">Tap anywhere for fireworks & tap each card to reveal our memories 🎆</p>
+      <div class="fw-loop-badge" id="loopBadge">🎆 Non-Stop Fireworks Mode ON for Mam Jii! 🎆</div>
+    </header>
+
+    <h2 class="section-title">Tap a Line to Reveal a Pic 📸</h2>
+    <section class="cards-grid" id="cardsGrid"></section>
+
+    <section class="glass-card">
+      <h3>💌 A Note For You</h3>
+      <p id="noteDisp"></p>
+    </section>
+
+    <section class="glass-card">
+      <h3>✨ Cute Shayari For Mam Jii</h3>
+      <p class="shayari-text" id="shayariDisp"></p>
+    </section>
+
+    <section class="glass-card" id="videoSection">
+      <h3>🎬 One Last Surprise Video</h3>
+      <div class="video-box" id="videoContainer">
+        <p style="padding:18px; color:#e9d5ff;">Tap ⚙️ Customize (PIN: 241175) to add a special video or paste a link here 💖</p>
+      </div>
+      <button class="btn btn-aww" id="awwBtn">Awwwww 🥺💖</button>
+    </section>
+
+    <div class="hug-wrap">
+      <button class="btn" id="hugBtn">Send Me a Virtual Hug 🤗💖</button>
+    </div>
+
+    <div class="signoff">
+      Made with lots of love by <strong id="myNameDisp">Aryan</strong> ❤️
+    </div>
+  </main>
+
+  <!-- Hug Modal -->
+  <div class="modal-backdrop" id="hugModal">
+    <div class="modal" style="text-align:center;">
+      <div class="hug-emoji">🤗💖</div>
+      <h2>Sending You the Tightest Hug!</h2>
+      <p style="line-height:1.6; color:#f3e8ff; margin-bottom:14px;">
+        Happy New Year 2027, <strong id="hugGfName">Mam Jii</strong>! 🥰<br><br>
+        Now I want a tiny return gift from you 😘 — a sweet <strong>kiss video</strong> and a cute <strong>voice note</strong>! Tap <strong>"Awwwww 🥺💖"</strong> in the video section below to send it to me!
+      </p>
+      <div class="btn-row">
+        <button class="btn btn-aww" id="goAwwBtn">Awwwww 🥺💖</button>
+        <button class="btn btn-secondary" id="closeHugBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recorder Modal -->
+  <div class="modal-backdrop" id="recModal">
+    <div class="modal">
+      <h2>😘 Kiss Video & Voice Note for Me 💖</h2>
+      <p style="text-align:center; font-size:13.5px; color:#e9d5ff; margin-bottom:12px;">
+        Non-stop fireworks are playing just for you, Mam Jii! 🎆 Record below or pick from your phone:
+      </p>
+
+      <div class="field">
+        <label>1. Sweet Kiss Video 😘🎥</label>
+        <div class="btn-row">
+          <button class="btn" id="recVidBtn">Start Recording Video</button>
+          <button class="btn btn-secondary" id="pickVidBtn">Pick Video</button>
+        </div>
+        <input type="file" id="vidInput" accept="video/*" style="display:none;" />
+        <video id="liveVidPreview" class="preview-media" autoplay muted playsinline style="display:none;"></video>
+        <video id="savedVidPreview" class="preview-media" controls style="display:none;"></video>
+      </div>
+
+      <div class="field" style="margin-top:14px;">
+        <label>2. Cute Voice Note 🎙️💖</label>
+        <div class="btn-row">
+          <button class="btn" id="recAudBtn">Start Recording Audio</button>
+          <button class="btn btn-secondary" id="pickAudBtn">Pick Audio</button>
+        </div>
+        <input type="file" id="audInput" accept="audio/*" style="display:none;" />
+        <audio id="savedAudPreview" class="preview-media" controls style="display:none;"></audio>
+      </div>
+
+      <div class="rec-status" id="recStatus">Ready when you are, Mam Jii! ✨</div>
+
+      <div id="shareSection" style="display:none; margin-top:12px;">
+        <button class="btn" id="shareBtn">Share With Me 💌🚀</button>
+        <div class="btn-row">
+          <button class="btn btn-secondary" id="dlVidBtn" style="display:none;">Download Video</button>
+          <button class="btn btn-secondary" id="dlAudBtn" style="display:none;">Download Audio</button>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:14px;">
+        <button class="btn btn-secondary" id="closeRecBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIN Modal -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal" style="text-align:center;">
+      <h2>🔒 Enter Customize PIN</h2>
+      <div class="field">
+        <input type="password" id="pinInput" placeholder="Enter PIN" inputmode="numeric" />
+      </div>
+      <p id="pinError" style="color:#fda4af; font-size:13px; min-height:18px;"></p>
+      <div class="btn-row">
+        <button class="btn" id="pinSubmitBtn">Unlock</button>
+        <button class="btn btn-secondary" id="pinCancelBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customize Modal -->
+  <div class="modal-backdrop" id="custModal">
+    <div class="modal">
+      <h2>⚙️ Customize Your Surprise</h2>
+      <div class="field">
+        <label>Girlfriend's Name</label>
+        <input type="text" id="inGfName" />
+      </div>
+      <div class="field">
+        <label>Your Name</label>
+        <input type="text" id="inMyName" />
+      </div>
+      <div class="field">
+        <label>Section 1: Heartfelt Note 💌</label>
+        <textarea id="inNote"></textarea>
+      </div>
+      <div class="field">
+        <label>Section 2: Cute Shayari ✨</label>
+        <textarea id="inShayari"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Special Video Link (YouTube / direct .mp4 URL)</label>
+        <input type="url" id="inVideoUrl" placeholder="https://..." />
+      </div>
+      <div class="field">
+        <label>OR Upload Small Video From Phone (saved in browser)</label>
+        <input type="file" id="inVideoFile" accept="video/*" />
+      </div>
+
+      <div id="cardEditors"></div>
+
+      <div class="btn-row">
+        <button class="btn" id="saveCustBtn">Save Changes 💖</button>
+        <button class="btn btn-secondary" id="closeCustBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PIN = "241175";
+      const STORAGE_KEY = "ny2027_surprise_v2";
+      const EMBEDDED_VIDEO = "";
+      const EMBEDDED_IMG_1 = "";
+      const EMBEDDED_IMG_2 = "";
+
+      const DEFAULT_DATA = {
+        gfName: "Mam Jii",
+        myName: "Aryan",
+        note: "Ending 2026 with you is honestly the best plot twist of my life! 🥰💖 Thank you for bringing so much warmth, smiles, and magic into my days. Can't wait to make a million crazy memories together in 2027! Happy New Year, love! 🎆✨",
+        shayari: "Teri muskaan se hi mera har pal khaas lagta hai,\nTu saath ho toh har sapna paas lagta hai,\nChand sitaron ki kya zaroorat hai mujhe,\nTere hone se hi mera naya saal roshan lagta hai! ✨💖😘",
+        videoUrl: "",
+        cards: [
+          { emoji: "💖", line: "The moment you smiled, 2026 became my favorite year.", img: EMBEDDED_IMG_1 },
+          { emoji: "✨", line: "Every chat with you feels like my favorite song on repeat.", img: EMBEDDED_IMG_2 },
+          { emoji: "🥰", line: "Here's to late-night laughs and endless memories in 2027.", img: "" },
+          { emoji: "🌹", line: "You're officially my favorite notification of the day.", img: "" }
+        ]
+      };
+
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+          const parsed = JSON.parse(raw);
+          return Object.assign({}, DEFAULT_DATA, parsed);
+        } catch (e) {
+          return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        }
+      }
+
+      function saveData(data) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {
+          alert("Storage full! Try smaller photos.");
+        }
+      }
+
+      let appData = loadData();
+      let tempVideoObjectUrl = "";
+
+      function openVidDB() {
+        return new Promise((resolve, reject) => {
+          try {
+            const req = indexedDB.open("NY2027VideoDB", 1);
+            req.onupgradeneeded = () => req.result.createObjectStore("videos");
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          } catch (e) {
+            reject(e);
+          }
+        });
+      }
+
+      async function saveVideoBlob(blob) {
+        try {
+          const db = await openVidDB();
+          const tx = db.transaction("videos", "readwrite");
+          tx.objectStore("videos").put(blob, "surpriseVideo");
+        } catch (e) {}
+      }
+
+      async function loadVideoBlob() {
+        try {
+          const db = await openVidDB();
+          return new Promise((resolve) => {
+            const tx = db.transaction("videos", "readonly");
+            const req = tx.objectStore("videos").get("surpriseVideo");
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          });
+        } catch (e) {
+          return null;
+        }
+      }
+
+      async function renderVideo() {
+        const box = document.getElementById("videoContainer");
+        if (tempVideoObjectUrl) {
+          URL.revokeObjectURL(tempVideoObjectUrl);
+          tempVideoObjectUrl = "";
+        }
+        const blob = await loadVideoBlob();
+        if (blob) {
+          tempVideoObjectUrl = URL.createObjectURL(blob);
+          box.innerHTML = `<video src="${tempVideoObjectUrl}" controls playsinline></video>`;
+          return;
+        }
+        if (appData.videoUrl && appData.videoUrl.trim()) {
+          const url = appData.videoUrl.trim();
+          const ytMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
+          if (ytMatch) {
+            box.innerHTML = `<iframe height="240" src="https://www.youtube.com/embed/${ytMatch[1]}" allowfullscreen></iframe>`;
+          } else {
+            box.innerHTML = `<video src="${url}" controls playsinline></video>`;
+          }
+          return;
+        }
+        if (EMBEDDED_VIDEO) {
+          box.innerHTML = `<video src="${EMBEDDED_VIDEO}" controls playsinline></video>`;
+          return;
+        }
+        box.innerHTML = `<p style="padding:18px; color:#e9d5ff;">Tap ⚙️ Customize (PIN: 241175) to add a special video or paste a link here 💖</p>`;
+      }
+
+      function renderUI() {
+        document.getElementById("gfNameDisp").textContent = appData.gfName;
+        document.getElementById("hugGfName").textContent = appData.gfName;
+        document.getElementById("myNameDisp").textContent = appData.myName;
+        document.getElementById("noteDisp").textContent = appData.note;
+        document.getElementById("shayariDisp").textContent = appData.shayari;
+
+        const grid = document.getElementById("cardsGrid");
+        grid.innerHTML = "";
+        appData.cards.forEach((c) => {
+          const card = document.createElement("div");
+          card.className = "flip-card";
+          card.innerHTML = `
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div class="emoji">${c.emoji || "💖"}</div>
+                <p>${c.line || ""}</p>
+                <small>Tap to see pic 📸</small>
+              </div>
+              <div class="flip-back">
+                ${c.img ? `<img src="${c.img}" alt="Memory" />` : `<div class="photo-placeholder"><span>${c.emoji || "📸"}</span>Add photo in ⚙️</div>`}
+              </div>
+            </div>
+          `;
+          card.addEventListener("click", () => card.classList.toggle("flipped"));
+          grid.appendChild(card);
+        });
+        renderVideo();
+      }
+
+      function compressImage(file) {
+        return new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+              const canvas = document.createElement("canvas");
+              const max = 480;
+              let w = img.width, h = img.height;
+              if (w > max || h > max) {
+                if (w > h) { h = Math.round(h * max / w); w = max; }
+                else { w = Math.round(w * max / h); h = max; }
+              }
+              canvas.width = w;
+              canvas.height = h;
+              canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL("image/jpeg", 0.72));
+            };
+            img.onerror = () => resolve(e.target.result);
+            img.src = e.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      const canvas = document.getElementById("fwCanvas");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+      let endlessLoopId = null;
+      const MAX_PARTICLES = 360;
+      const COLORS = ["#ff4d8d", "#ffd166", "#72efdd", "#c77dff", "#ff85a2", "#ffffff"];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      function launchFirework(x, y, count = 28) {
+        const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+        for (let i = 0; i < count; i++) {
+          if (particles.length >= MAX_PARTICLES) particles.shift();
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.6 + Math.random() * 4.4;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: 0.015 + Math.random() * 0.015,
+            size: 2 + Math.random() * 2.5,
+            color
+          });
+        }
+      }
+
+      function animateFW() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.045;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animateFW);
+      }
+      animateFW();
+
+      document.addEventListener("pointerdown", (e) => {
+        launchFirework(e.clientX, e.clientY, 24);
+      }, { passive: true });
+
+      function startEndlessLoop() {
+        if (endlessLoopId) return;
+        document.getElementById("loopBadge").style.display = "block";
+        endlessLoopId = setInterval(() => {
+          const x = Math.random() * canvas.width;
+          const y = canvas.height * (0.12 + Math.random() * 0.55);
+          launchFirework(x, y, 30);
+        }, 650);
+      }
+
+      setTimeout(() => launchFirework(window.innerWidth * 0.5, window.innerHeight * 0.28, 36), 300);
+
+      document.getElementById("hugBtn").addEventListener("click", () => {
+        document.getElementById("hugModal").classList.add("open");
+        for (let i = 0; i < 4; i++) {
+          setTimeout(() => {
+            launchFirework(Math.random() * canvas.width, Math.random() * canvas.height * 0.6, 35);
+          }, i * 250);
+        }
+      });
+
+      document.getElementById("closeHugBtn").addEventListener("click", () => {
+        document.getElementById("hugModal").classList.remove("open");
+      });
+
+      function openAwwFlow() {
+        document.getElementById("hugModal").classList.remove("open");
+        startEndlessLoop();
+        document.getElementById("recModal").classList.add("open");
+      }
+
+      document.getElementById("awwBtn").addEventListener("click", openAwwFlow);
+      document.getElementById("goAwwBtn").addEventListener("click", openAwwFlow);
+      document.getElementById("closeRecBtn").addEventListener("click", () => {
+        document.getElementById("recModal").classList.remove("open");
+      });
+
+      let vidBlob = null, audBlob = null;
+      let vidRec = null, audRec = null;
+      let vidChunks = [], audChunks = [];
+
+      function updateShareUI() {
+        const shareSec = document.getElementById("shareSection");
+        const dlVid = document.getElementById("dlVidBtn");
+        const dlAud = document.getElementById("dlAudBtn");
+        if (vidBlob || audBlob) {
+          shareSec.style.display = "block";
+          dlVid.style.display = vidBlob ? "inline-flex" : "none";
+          dlAud.style.display = audBlob ? "inline-flex" : "none";
+        }
+      }
+
+      document.getElementById("pickVidBtn").addEventListener("click", () => document.getElementById("vidInput").click());
+      document.getElementById("vidInput").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        vidBlob = file;
+        const p = document.getElementById("savedVidPreview");
+        p.src = URL.createObjectURL(file);
+        p.style.display = "block";
+        document.getElementById("recStatus").textContent = "Kiss video ready! 😘";
+        updateShareUI();
+      });
+
+      document.getElementById("pickAudBtn").addEventListener("click", () => document.getElementById("audInput").click());
+      document.getElementById("audInput").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        audBlob = file;
+        const p = document.getElementById("savedAudPreview");
+        p.src = URL.createObjectURL(file);
+        p.style.display = "block";
+        document.getElementById("recStatus").textContent = "Voice note ready! 🎙️💖";
+        updateShareUI();
+      });
+
+      document.getElementById("recVidBtn").addEventListener("click", async () => {
+        const btn = document.getElementById("recVidBtn");
+        const live = document.getElementById("liveVidPreview");
+        const saved = document.getElementById("savedVidPreview");
+        if (vidRec && vidRec.state === "recording") {
+          vidRec.stop();
+          btn.textContent = "Start Recording Video";
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: true });
+          live.srcObject = stream;
+          live.style.display = "block";
+          saved.style.display = "none";
+          vidChunks = [];
+          vidRec = new MediaRecorder(stream);
+          vidRec.ondataavailable = (e) => { if (e.data.size) vidChunks.push(e.data); };
+          vidRec.onstop = () => {
+            stream.getTracks().forEach(t => t.stop());
+            live.style.display = "none";
+            vidBlob = new Blob(vidChunks, { type: "video/webm" });
+            saved.src = URL.createObjectURL(vidBlob);
+            saved.style.display = "block";
+            document.getElementById("recStatus").textContent = "Kiss video saved! 😘";
+            updateShareUI();
+          };
+          vidRec.start();
+          btn.textContent = "Stop Recording Video";
+          document.getElementById("recStatus").textContent = "Recording kiss video... 🎥💖";
+        } catch (err) {
+          document.getElementById("recStatus").textContent = "Camera blocked—use 'Pick Video' instead! 😊";
+        }
+      });
+
+      document.getElementById("recAudBtn").addEventListener("click", async () => {
+        const btn = document.getElementById("recAudBtn");
+        const saved = document.getElementById("savedAudPreview");
+        if (audRec && audRec.state === "recording") {
+          audRec.stop();
+          btn.textContent = "Start Recording Audio";
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          audChunks = [];
+          audRec = new MediaRecorder(stream);
+          audRec.ondataavailable = (e) => { if (e.data.size) audChunks.push(e.data); };
+          audRec.onstop = () => {
+            stream.getTracks().forEach(t => t.stop());
+            audBlob = new Blob(audChunks, { type: "audio/webm" });
+            saved.src = URL.createObjectURL(audBlob);
+            saved.style.display = "block";
+            document.getElementById("recStatus").textContent = "Voice note saved! 🎙️💖";
+            updateShareUI();
+          };
+          audRec.start();
+          btn.textContent = "Stop Recording Audio";
+          document.getElementById("recStatus").textContent = "Recording voice note... 🎙️";
+        } catch (err) {
+          document.getElementById("recStatus").textContent = "Mic blocked—use 'Pick Audio' instead! 😊";
+        }
+      });
+
+      function triggerDownload(blob, name) {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = name;
+        a.click();
+      }
+
+      document.getElementById("dlVidBtn").addEventListener("click", () => vidBlob && triggerDownload(vidBlob, "kiss-video.webm"));
+      document.getElementById("dlAudBtn").addEventListener("click", () => audBlob && triggerDownload(audBlob, "voice-note.webm"));
+
+      document.getElementById("shareBtn").addEventListener("click", async () => {
+        const files = [];
+        if (vidBlob) files.push(new File([vidBlob], "kiss-video.webm", { type: vidBlob.type || "video/webm" }));
+        if (audBlob) files.push(new File([audBlob], "voice-note.webm", { type: audBlob.type || "audio/webm" }));
+        if (navigator.canShare && navigator.canShare({ files })) {
+          try {
+            await navigator.share({ title: "New Year Gift for You 💖", text: "Happy New Year 2027! 😘", files });
+          } catch (e) {}
+        } else {
+          document.getElementById("recStatus").textContent = "Use Download buttons below to send on WhatsApp/Insta! 💌";
+        }
+      });
+
+      document.getElementById("openGear").addEventListener("click", () => {
+        document.getElementById("pinInput").value = "";
+        document.getElementById("pinError").textContent = "";
+        document.getElementById("pinModal").classList.add("open");
+      });
+
+      document.getElementById("pinCancelBtn").addEventListener("click", () => {
+        document.getElementById("pinModal").classList.remove("open");
+      });
+
+      document.getElementById("pinSubmitBtn").addEventListener("click", () => {
+        if (document.getElementById("pinInput").value.trim() === PIN) {
+          document.getElementById("pinModal").classList.remove("open");
+          openCustomize();
+        } else {
+          document.getElementById("pinError").textContent = "Wrong PIN! Try again 🔒";
+        }
+      });
+
+      function openCustomize() {
+        document.getElementById("inGfName").value = appData.gfName;
+        document.getElementById("inMyName").value = appData.myName;
+        document.getElementById("inNote").value = appData.note;
+        document.getElementById("inShayari").value = appData.shayari;
+        document.getElementById("inVideoUrl").value = appData.videoUrl || "";
+
+        const wrap = document.getElementById("cardEditors");
+        wrap.innerHTML = "";
+        appData.cards.forEach((c, idx) => {
+          const div = document.createElement("div");
+          div.className = "field";
+          div.innerHTML = `
+            <label>Card ${idx + 1} Line & Photo</label>
+            <input type="text" id="cLine${idx}" value="${c.line.replace(/"/g, '&quot;')}" style="margin-bottom:6px;" />
+            <input type="file" id="cImg${idx}" accept="image/*" />
+          `;
+          wrap.appendChild(div);
+        });
+        document.getElementById("custModal").classList.add("open");
+      }
+
+      document.getElementById("closeCustBtn").addEventListener("click", () => {
+        document.getElementById("custModal").classList.remove("open");
+      });
+
+      document.getElementById("saveCustBtn").addEventListener("click", async () => {
+        appData.gfName = document.getElementById("inGfName").value.trim() || "Mam Jii";
+        appData.myName = document.getElementById("inMyName").value.trim() || "Aryan";
+        appData.note = document.getElementById("inNote").value;
+        appData.shayari = document.getElementById("inShayari").value;
+        appData.videoUrl = document.getElementById("inVideoUrl").value.trim();
+
+        const vidFile = document.getElementById("inVideoFile").files[0];
+        if (vidFile) await saveVideoBlob(vidFile);
+
+        for (let i = 0; i < appData.cards.length; i++) {
+          appData.cards[i].line = document.getElementById(`cLine${i}`).value;
+          const imgFile = document.getElementById(`cImg${i}`).files[0];
+          if (imgFile) {
+            appData.cards[i].img = await compressImage(imgFile);
+          }
+        }
+
+        saveData(appData);
+        renderUI();
+        document.getElementById("custModal").classList.remove("open");
+      });
+
+      renderUI();
+    })();
+  </script>
+</body>
+</html>
